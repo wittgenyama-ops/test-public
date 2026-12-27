@@ -2,7 +2,7 @@
 
 | わ | どうが | だいめい |
 |---|---|---|
-| だいいちわ | [raicorn_01.mp4](raicorn_01.mp4) | あながわを あるく |
+| だいいちわ | [raicorn_01.mp4](raicorn_01.mp4) ・ じっしゃばん [raicorn_01_real.mp4](raicorn_01_real.mp4) | あながわを あるく |
 | だいにわ | [raicorn_02.mp4](raicorn_02.mp4) | ふみかちゃんと おともだち |
 | だいさんわ | [raicorn_03.mp4](raicorn_03.mp4) | ものれーると きょうそう |
 | だいよんわ | [raicorn_04.mp4](raicorn_04.mp4) | てんだいこうえんで あそぶ |
@@ -162,3 +162,12 @@
 ---
 
 <sub>Scripts that generated the videos are in `src/` (Python + Pillow + ffmpeg).</sub>
+
+## Credits (raicorn_01_real.mp4)
+
+- "Anagawa Station (Chiba) east 3 4 2024" by Archiroid21, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Anagawa_Station_(Chiba)_east_3_4_2024.jpg
+- "Anagawa Station" by 掬茶, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Anagawa_Station.jpg
+- Aerial imagery: 国土地理院 地理院タイル（シームレス空中写真）
+
+Because it adapts CC BY-SA photos, `raicorn_01_real.mp4` is shared under CC BY-SA 4.0.
+Scripts for this version are in `src/real/`.
