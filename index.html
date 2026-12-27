@@ -1244,6 +1244,16 @@ class World{
       if(o.style==='long'){const back=new THREE.Mesh(new THREE.CapsuleGeometry(.38*k,.6*k,6,12),hairM);back.position.set(0,-.35*k,-.18*k);back.scale.z=.6;head.add(back);}
       if(o.style==='pig'){for(const sx of [-1,1]){const t=new THREE.Mesh(new THREE.SphereGeometry(.16*k,12,10),hairM);t.position.set(sx*.45*k,.05*k,-.05*k);t.scale.y=1.5;head.add(t);
           const bow=new THREE.Mesh(new THREE.SphereGeometry(.08*k,10,8),new THREE.MeshStandardMaterial({color:0xff2a6d}));bow.position.set(sx*.42*k,.25*k,-.02*k);head.add(bow);}}
+      if(o.glasses){const gm=new THREE.MeshStandardMaterial({color:o.glasses,roughness:.3,metalness:.4});
+        const lensM=new THREE.MeshStandardMaterial({color:0xddeeff,transparent:true,opacity:.25,roughness:.05});
+        for(const sx of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.1*k,.018*k,8,24),gm);ring.position.set(sx*.14*k,.05*k,.41*k);head.add(ring);
+          const lens=new THREE.Mesh(new THREE.CircleGeometry(.095*k,20),lensM);lens.position.set(sx*.14*k,.05*k,.412*k);head.add(lens);
+          const temple=new THREE.Mesh(new THREE.BoxGeometry(.018*k,.018*k,.36*k),gm);temple.position.set(sx*.33*k,.07*k,.22*k);temple.rotation.y=-sx*.4;head.add(temple);}
+        const bridge=new THREE.Mesh(new THREE.TorusGeometry(.04*k,.014*k,6,12,Math.PI),gm);bridge.position.set(0,.07*k,.415*k);head.add(bridge);}
+      if(o.beard){const bm=new THREE.MeshStandardMaterial({color:o.hair,roughness:.9});
+        for(const sx of [-1,1]){const m=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),bm);m.scale.set(.11*k,.035*k,.04*k);m.position.set(sx*.075*k,-.055*k,.39*k);m.rotation.z=sx*-.25;head.add(m);} // moustache
+        const chin=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),bm);chin.scale.set(.25*k,.17*k,.17*k);chin.position.set(0,-.31*k,.24*k);head.add(chin);           // beard
+        for(const sx of [-1,1]){const sb=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),bm);sb.scale.set(.07*k,.2*k,.12*k);sb.position.set(sx*.33*k,-.12*k,.12*k);head.add(sb);}} // sideburns
       if(o.style==='short'){const side=new THREE.Mesh(new THREE.SphereGeometry(.42*k,20,14,0,Math.PI*2,Math.PI*.35,Math.PI*.3),hairM);side.rotation.x=.15;side.position.z=-.06*k;head.add(side);}
       // waving arm
       const arm=new THREE.Group();arm.position.set(.42*k,1.15*k,0);p.add(arm);
@@ -1252,8 +1262,8 @@ class World{
       const arm2=new THREE.Mesh(new THREE.CapsuleGeometry(.11*k,.55*k,4,8),new THREE.MeshStandardMaterial({color:o.shirt}));arm2.position.set(-.42*k,.8*k,.1*k);arm2.rotation.z=-.25;p.add(arm2);
       p.userData={arm,head,ph:o.ph};return p;};
     const fam=[
-      person({k:1.55,shirt:0x2f6fd8,hair:0x2a1a10,style:'short',ph:0}),   // papa
-      person({k:1.45,shirt:0xff6fa5,hair:0x4a2a18,style:'long',ph:1.3}),  // mama
+      person({k:1.55,shirt:0x2f6fd8,hair:0x2a1a10,style:'short',ph:0,glasses:0x1a1a2a,beard:true}),   // papa
+      person({k:1.45,shirt:0xff6fa5,hair:0x4a2a18,style:'long',ph:1.3,glasses:0xc2185b}),  // mama
       person({k:1.2,shirt:0xffd23f,hair:0x3a2414,style:'pig',ph:2.4}),    // girl
     ];
     const place=[[win[0],fam[0],-.25],[win[1],fam[1],-.2],[win[2],fam[2],-.15]];
@@ -1627,7 +1637,7 @@ function loop(){
   requestAnimationFrame(loop);
 }
 loop();
-window.__game={get family(){return world&&world.familyPos;},pause(v){paused=v;},setCam,setHover,step(n,dt=1/30,cam){for(let i=0;i<n;i++){simT+=dt;if(mode==='play'&&world)updatePlay(dt,simT);}if(cam&&world&&world.familyPos){const f=world.familyPos;world.update(.0001,simT,player.pos);camera.fov=45;camera.updateProjectionMatrix();camera.position.set(f.x+cam[0],f.y+cam[1],f.z+cam[2]);camera.lookAt(f.x,f.y+3,f.z);renderer.render(world.scene,camera);return;}frame(0.0001,simT);},startStage,player,keys,get world(){return world;},get mode(){return mode;}};
+window.__game={look(c){camera.fov=40;camera.updateProjectionMatrix();camera.position.set(c[0],c[1],c[2]);camera.lookAt(c[3],c[4],c[5]);renderer.render(world.scene,camera);},get family(){return world&&world.familyPos;},pause(v){paused=v;},setCam,setHover,step(n,dt=1/30,cam){for(let i=0;i<n;i++){simT+=dt;if(mode==='play'&&world)updatePlay(dt,simT);}if(cam&&world&&world.familyPos){const f=world.familyPos;world.update(.0001,simT,player.pos);camera.fov=45;camera.updateProjectionMatrix();camera.position.set(f.x+cam[0],f.y+cam[1],f.z+cam[2]);camera.lookAt(f.x,f.y+3,f.z);renderer.render(world.scene,camera);return;}frame(0.0001,simT);},startStage,player,keys,get world(){return world;},get mode(){return mode;}};
 </script>
 </body>
 </html>
